@@ -89,15 +89,6 @@ This project helps demonstrate that you can:
 - validate real UI behavior
 - present a GitHub project that shows practical QA automation skills
 
-## Future Improvements
-
-You can expand this project by adding:
-- more test scenarios
-- Page Object Model (POM)
-- data-driven testing
-- Extent Reports or Allure reports
-- CI/CD integration
-
 ## Author
 
 Designed as a beginner-friendly QA automation portfolio project.
