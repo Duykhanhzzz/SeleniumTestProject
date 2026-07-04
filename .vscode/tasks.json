@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Maven tests",
+			"type": "shell",
+			"command": "mvn test",
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}
