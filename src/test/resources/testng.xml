@@ -1,13 +1,9 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
-<suite name="QA Portfolio Suite">
-    <test name="Login Scenarios">
+<suite name="QA Portfolio Suite" verbose="1">
+    <test name="Login and E2E Purchase Scenarios">
         <classes>
-            <class name="SampleTest">
-                <methods>
-                    <include name="loginWithValidCredentialsShouldOpenInventory" />
-                    <include name="invalidLoginShouldShowErrorMessage" />
-                </methods>
-            </class>
+            <class name="tests.LoginTest" />
+            <class name="tests.CheckoutTest" />
         </classes>
     </test>
 </suite>

@@ -1,94 +1,128 @@
-# Selenium + TestNG + Java Automation Project
+# Enterprise-Grade Selenium + TestNG + Java Automation Project
 
-This project is a simple automation testing portfolio for freshers/interns applying for QA, QC, or Tester roles. It demonstrates basic end-to-end UI testing using Selenium WebDriver and TestNG in Java.
+Welcome to my Automation Testing Portfolio. This project demonstrates high-quality, production-ready UI automation designed to showcase industry-standard methodologies suitable for **QA Automation Engineer / QA Analyst** roles.
 
-## Project Goal
+Rather than simple, linear scripting, this framework is engineered using the **Page Object Model (POM)** design pattern, utilizing robust **Explicit Waits**, **Abstract Base Classes**, and **Fluent API helper actions**.
 
-The purpose of this project is to showcase:
-- Java automation test structure
-- Selenium WebDriver usage
-- TestNG test execution
-- Basic QA validation scenarios on a public demo website
-- Clean project setup suitable for GitHub portfolio
+---
 
-## Tech Stack
+## 🎯 Project Objectives & Highlights
 
-- Java 17
-- Maven
-- Selenium WebDriver
-- TestNG
-- Chrome browser
+This repository highlights critical software engineering and QA automation competencies:
+- **Page Object Model (POM):** Complete decoupling of test assertion logic from page element locators and UI interaction actions, maximizing code reusability and maintainability.
+- **Robust Synchronization (Zero Flakiness):** Strict adherence to **Explicit Waits (`WebDriverWait`)** rather than unstable implicit waits or fragile `Thread.sleep()` pauses. Elements are dynamically waited for before interaction.
+- **Abstract Base Layers:** Utilization of generic base wrappers (`BasePage` and `BaseTest`) to centralize driver lifecycle operations and safe Selenium actions.
+- **Clean TestNG Suite Configuration:** Execution managed cleanly via an XML suite descriptor (`testng.xml`), ready for CI/CD integration.
+- **Full End-to-End Business Flow:** Execution of complex, multi-page user journeys (Cart, Information, Overview, Confirmation) beyond trivial login tests.
 
-## Public Website Used for Testing
+---
 
-The tests are executed against SauceDemo:
-- https://www.saucedemo.com/
+## 🛠️ Tech Stack & Dependencies
 
-This is a well-known public demo website often used for automation practice and UI testing.
+- **Language:** Java 17 (Object-Oriented Programming, clean code principles)
+- **Engine:** Selenium WebDriver (v4.24.0) with automated driver management
+- **Test Runner:** TestNG (v7.10.0) for execution control, assertions, and reporting
+- **Build Tool:** Maven (dependency management & automated test execution)
+- **Target App:** [SauceDemo - Swag Labs](https://www.saucedemo.com/) (Standard public industry sandbox)
 
-## What the Tests Cover
+---
 
-The current test suite includes:
-1. Successful login flow
-2. Invalid login error handling
-
-These examples reflect common QA testing scenarios such as:
-- positive test case
-- negative test case
-- UI validation
-- assertion-based verification
-
-## Project Structure
+## 📂 Framework Directory Structure
 
 ```text
-src/
-  test/
-    java/
-      SampleTest.java
-    resources/
-      testng.xml
-pom.xml
-README.md
+SeleniumTestProject/
+│
+├── src/
+│   └── test/
+│       ├── java/
+│       │   ├── pages/                   # PAGE OBJECTS LAYER (Locators & Actions)
+│       │   │   ├── BasePage.java        # Core page wrapper for explicit-wait actions
+│       │   │   ├── LoginPage.java       # Locators & actions for credentials entry
+│       │   │   ├── InventoryPage.java   # Locators & actions for product catalog & cart badge
+│       │   │   ├── CartPage.java        # Locators & actions for cart verification
+│       │   │   └── CheckoutPage.java    # Locators & actions for multi-step checkout
+│       │   │
+│       │   └── tests/                   # TEST SUITE LAYER (Assertions & Flow)
+│       │       ├── BaseTest.java        # Setup/teardown browser lifecycle hook
+│       │       ├── LoginTest.java       # Verification of positive/negative login flows
+│       │       └── CheckoutTest.java    # Verification of End-to-End purchase flow
+│       │
+│       └── resources/
+│           └── testng.xml               # Suite runner definition
+│
+├── pom.xml                              # Maven configuration & dependency manager
+└── README.md                            # Documentation
 ```
 
-## Prerequisites
+---
 
-Before running the tests, make sure you have:
-- JDK 17 installed
-- Maven installed
-- Google Chrome installed
+## 🧪 Implemented Test Scenarios
 
-## How to Run
+### 1. Positive Login Validation (`LoginTest.java`)
+*   **ID:** TC01
+*   **Goal:** Ensure a valid user is correctly authenticated and navigated.
+*   **Steps:** Navigate to home $\rightarrow$ Enter `standard_user` $\rightarrow$ Enter `secret_sauce` $\rightarrow$ Click Login.
+*   **Assertions:** Verify redirection URL contains `/inventory.html`, page title is `"Swag Labs"`, and product list is fully visible.
 
-From the project root, run:
+### 2. Negative Login Validation (`LoginTest.java`)
+*   **ID:** TC02
+*   **Goal:** Ensure incorrect or locked-out credentials fail gracefully with feedback.
+*   **Steps:** Navigate to home $\rightarrow$ Enter `locked_out_user` $\rightarrow$ Enter incorrect password $\rightarrow$ Click Login.
+*   **Assertions:** Verify error container is visible, contains text `"Epic sadface"`, and the user remains safely on the login page.
+
+### 3. End-to-End Purchase Flow (`CheckoutTest.java`)
+*   **ID:** TC03
+*   **Goal:** Verify a complete checkout funnel (from shopping catalog to successful payment).
+*   **Steps:**
+    1.  Log in as `standard_user`.
+    2.  Add `"sauce-labs-backpack"` product to the shopping cart.
+    3.  Assert shopping cart badge dynamically increments to `1`.
+    4.  Navigate to Cart, verify the product name matches `"Sauce Labs Backpack"`.
+    5.  Proceed to checkout, enter customer metadata (Name, Postal Code).
+    6.  Complete the order from the Overview page.
+*   **Assertions:** Verify that the Order Complete page is reached, and the final confirmation header text matches **`"Thank you for your order!"`**.
+
+---
+
+## 🚀 How To Run The Framework
+
+### Prerequisites
+Before running, make sure you have:
+- **JDK 17** installed (and configured in your `JAVA_HOME` path).
+- **Apache Maven** installed.
+- **Google Chrome** browser installed.
+
+### Execution Command
+Open your terminal in the root folder of this project and execute:
 
 ```bash
 mvn test
 ```
 
-## Example Test Cases
+Maven will automatically download required dependencies, resolve the matching ChromeDriver version, compile the test files, and run the suite defined in `src/test/resources/testng.xml`.
 
-### 1. Valid Login
-- Open SauceDemo login page
-- Enter valid username and password
-- Click login
-- Verify the user is redirected to the inventory page
+---
 
-### 2. Invalid Login
-- Open SauceDemo login page
-- Enter invalid credentials
-- Click login
-- Verify the error message is displayed
+## 💡 Key Design & Engineering Decisions
 
-## Why This Project Is Useful for a QA Portfolio
+### 1. Why Explicit Waits over Implicit Waits?
+Combining implicit and explicit waits is heavily discouraged in Selenium as it can cause unpredictable timeout multipliers. This framework uses **Explicit Waits (`WebDriverWait`)** encapsulated inside `BasePage`. Actions like `click` and `writeText` dynamically wait for element visibility up to 10 seconds. This avoids fragile "static sleeps" (`Thread.sleep`) and eliminates flaky test runs.
 
-This project helps demonstrate that you can:
-- write automated tests in Java
-- use Selenium for browser automation
-- organize tests with TestNG
-- validate real UI behavior
-- present a GitHub project that shows practical QA automation skills
+### 2. Fluent Action APIs
+Lớp `LoginPage` triển khai cơ chế helper tập trung `login(username, password)`. Phương thức này xâu chuỗi các hành động nhỏ lại để tối ưu hóa tính ngắn gọn và dễ hiểu cho mã nguồn kiểm thử:
+```java
+public void login(String username, String password) {
+    enterUsername(username);
+    enterPassword(password);
+    clickLogin();
+}
+```
 
-## Author
+### 3. Centralized Base Classes
+- `BasePage` encapsulates recurring low-level Selenium activities (`driver.findElement`, `ExpectedConditions.visibilityOfElementLocated`). If a locator method or Selenium behavior updates in the future, it only needs to be modified in **one** place.
+- `BaseTest` manages the browser environment (`ChromeOptions`). We can easily toggle head/headless mode, define resolutions (`1920x1080`), or switch browsers without touching single test cases.
 
-Designed as a beginner-friendly QA automation portfolio project.
+---
+
+## 👤 Author
+Developed with dedication as a professional showcase of test automation, clean code architectures, and QA engineering best practices.
