@@ -1,0 +1,8 @@
+pages\BasePage.class
+pages\InventoryPage.class
+tests\CheckoutTest.class
+pages\LoginPage.class
+pages\CartPage.class
+pages\CheckoutPage.class
+tests\BaseTest.class
+tests\LoginTest.class
