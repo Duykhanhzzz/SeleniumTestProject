@@ -109,8 +109,7 @@ Maven will automatically download required dependencies, resolve the matching Ch
 Combining implicit and explicit waits is heavily discouraged in Selenium as it can cause unpredictable timeout multipliers. This framework uses **Explicit Waits (`WebDriverWait`)** encapsulated inside `BasePage`. Actions like `click` and `writeText` dynamically wait for element visibility up to 10 seconds. This avoids fragile "static sleeps" (`Thread.sleep`) and eliminates flaky test runs.
 
 ### 2. Fluent Action APIs
-Lớp `LoginPage` triển khai cơ chế helper tập trung `login(username, password)`. Phương thức này xâu chuỗi các hành động nhỏ lại để tối ưu hóa tính ngắn gọn và dễ hiểu cho mã nguồn kiểm thử:
-```java
+The LoginPage class provides a centralized login helper via the login(username, password) method. This method combines a sequence of smaller actions into a single reusable workflow, making the test code more concise, readable, and easier to maintain.
 public void login(String username, String password) {
     enterUsername(username);
     enterPassword(password);
